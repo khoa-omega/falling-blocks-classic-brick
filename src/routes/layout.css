@@ -1,0 +1,226 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* ==========================================================================
+   Local Press Start 2P Font (copied directly from :core:designsystem)
+   ========================================================================== */
+@font-face {
+	font-family: 'Press Start 2P';
+	src: url('$lib/assets/fonts/press_start_2p.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ==========================================================================
+   Falling Blocks: Classic Brick — 3-Skin Arcade Design System
+   Skins: [data-theme="classic"] | [data-theme="brick"] | [data-theme="modern"]
+   ========================================================================== */
+
+:root,
+[data-theme='classic'] {
+	color-scheme: dark;
+	--radius: 0.625rem;
+	--background: #0a0d16;
+	--foreground: #f4f7ff;
+	--card: #131a2c;
+	--card-foreground: #f4f7ff;
+	--popover: #161e33;
+	--popover-foreground: #f4f7ff;
+	--primary: #ffb703;
+	--primary-foreground: #12151f;
+	--secondary: #1d2845;
+	--secondary-foreground: #eaf0ff;
+	--muted: #172038;
+	--muted-foreground: #9fb0d4;
+	--accent: #243359;
+	--accent-foreground: #38bdf8;
+	--destructive: #ef4444;
+	--destructive-foreground: #ffffff;
+	--border: #2a395e;
+	--input: #2a395e;
+	--ring: #ffb703;
+
+	--hero-glow: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 183, 3, 0.22), rgba(56, 189, 248, 0.08) 55%, transparent 80%);
+	--surface-pattern: repeating-linear-gradient(
+		0deg,
+		rgba(255, 255, 255, 0.02) 0px,
+		rgba(255, 255, 255, 0.02) 1px,
+		transparent 1px,
+		transparent 4px
+	);
+	--shell-bg: linear-gradient(155deg, #2b3552 0%, #171e31 100%);
+	--shell-border: #475a8a;
+	--shell-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.8), 0 0 40px -12px rgba(255, 183, 3, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+	--screen-bezel: #070a12;
+	--font-display: 'Space Grotesk', system-ui, sans-serif;
+	--font-pixel: 'Press Start 2P', monospace;
+	--font-sans: 'Inter', system-ui, sans-serif;
+	--font-mono: 'Press Start 2P', monospace;
+}
+
+[data-theme='brick'] {
+	color-scheme: light;
+	--radius: 0.25rem;
+	--background: #c5d29a;
+	--foreground: #17210c;
+	--card: #d0dca7;
+	--card-foreground: #17210c;
+	--popover: #d7e2b2;
+	--popover-foreground: #17210c;
+	--primary: #1a270d;
+	--primary-foreground: #dce7b6;
+	--secondary: #b4c385;
+	--secondary-foreground: #17210c;
+	--muted: #b8c68b;
+	--muted-foreground: #36471e;
+	--accent: #a6b675;
+	--accent-foreground: #141e0a;
+	--destructive: #7f1d1d;
+	--destructive-foreground: #f4f7e6;
+	--border: #4c5f2b;
+	--input: #4c5f2b;
+	--ring: #1a270d;
+
+	--hero-glow: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(26, 39, 13, 0.12), transparent 70%);
+	--surface-pattern: radial-gradient(rgba(26, 39, 13, 0.1) 1px, transparent 1px);
+	--shell-bg: linear-gradient(155deg, #f3d42e 0%, #efcc19 52%, #d4b00e 100%);
+	--shell-border: #87690b;
+	--shell-shadow: 0 24px 55px -15px rgba(23, 33, 12, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.5);
+	--screen-bezel: #2e3b19;
+	--font-display: 'Space Grotesk', system-ui, sans-serif;
+	--font-pixel: 'Press Start 2P', monospace;
+	--font-sans: 'Inter', system-ui, sans-serif;
+	--font-mono: 'Press Start 2P', monospace;
+}
+
+[data-theme='modern'] {
+	color-scheme: dark;
+	--radius: 1rem;
+	--background: #070614;
+	--foreground: #f5f3ff;
+	--card: #12102b;
+	--card-foreground: #f5f3ff;
+	--popover: #18143a;
+	--popover-foreground: #f5f3ff;
+	--primary: #22d3ee;
+	--primary-foreground: #06131c;
+	--secondary: #1f1b4a;
+	--secondary-foreground: #ece8ff;
+	--muted: #18153b;
+	--muted-foreground: #a9a3db;
+	--accent: #2a2461;
+	--accent-foreground: #c084fc;
+	--destructive: #f43f5e;
+	--destructive-foreground: #ffffff;
+	--border: #332d6e;
+	--input: #332d6e;
+	--ring: #22d3ee;
+
+	--hero-glow: radial-gradient(ellipse 85% 55% at 50% 0%, rgba(168, 85, 247, 0.3), rgba(34, 211, 238, 0.12) 50%, transparent 78%);
+	--surface-pattern: linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+	--shell-bg: linear-gradient(155deg, #211a4f 0%, #100d28 100%);
+	--shell-border: #5548b3;
+	--shell-shadow: 0 28px 75px -15px rgba(34, 211, 238, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+	--screen-bezel: #05040f;
+	--font-display: 'Space Grotesk', system-ui, sans-serif;
+	--font-pixel: 'Press Start 2P', monospace;
+	--font-sans: 'Inter', system-ui, sans-serif;
+	--font-mono: 'Press Start 2P', monospace;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--font-sans: var(--font-sans);
+	--font-mono: var(--font-mono);
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+
+	html {
+		scroll-behavior: smooth;
+		font-family: var(--font-sans);
+	}
+
+	body {
+		@apply bg-background text-foreground transition-colors duration-300;
+		background-image: var(--hero-glow), var(--surface-pattern);
+		background-size: 100% 720px, 28px 28px;
+		background-repeat: no-repeat, repeat;
+	}
+
+	[data-theme='classic'] body {
+		background-size: 100% 720px, 100% 4px;
+	}
+
+	[data-theme='brick'] body {
+		background-size: 100% 720px, 8px 8px;
+	}
+}
+
+.font-display {
+	font-family: var(--font-display);
+}
+
+.font-pixel {
+	font-family: var(--font-pixel);
+	line-height: 1.45;
+}
+
+.handheld-shell {
+	background: var(--shell-bg);
+	border: 2px solid var(--shell-border);
+	box-shadow: var(--shell-shadow);
+}
+
+.screen-bezel {
+	background: var(--screen-bezel);
+}
+
+[data-theme='brick'] .brick-shadow {
+	box-shadow: 5px 5px 0px #4c5f2b;
+}
+
+[data-theme='modern'] .neon-glow {
+	box-shadow: 0 0 38px -8px rgba(34, 211, 238, 0.42);
+}
+
+@keyframes float-slow {
+	0%,
+	100% {
+		transform: translateY(0px) rotate(0deg);
+	}
+	50% {
+		transform: translateY(-10px) rotate(3deg);
+	}
+}
+
+.animate-float-slow {
+	animation: float-slow 6s ease-in-out infinite;
+}
