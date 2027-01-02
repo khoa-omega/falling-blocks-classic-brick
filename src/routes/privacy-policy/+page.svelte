@@ -141,9 +141,7 @@
 					<li>
 						<strong class="text-foreground">Change or Withdraw Consent:</strong> Where required by regulation,
 						you can revisit your choices at any time inside the App via
-						<strong class="text-foreground">Title Screen → Privacy → Privacy Settings</strong>,
-						<strong class="text-foreground">Settings → Privacy → Privacy Settings</strong>, or
-						<strong class="text-foreground">Brick Settings → More → Privacy Settings</strong>.
+						<strong class="text-foreground">Title Screen → Privacy → Privacy Settings</strong>.
 					</li>
 					<li>
 						<strong class="text-foreground">Reset or Limit Advertising ID:</strong> You can also manage or
